@@ -256,7 +256,7 @@ For projects that want defaults (base URL, model, setup steps):
 ```typescript
 export default {
   baseUrl: "https://app.example.com",
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5-5",
   webster: "http://localhost:3456",
   setup: "Log in as the test user before each scenario.",
 };
