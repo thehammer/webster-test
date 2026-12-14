@@ -256,7 +256,7 @@ For projects that want defaults (base URL, model, setup steps):
 ```typescript
 export default {
   baseUrl: "https://app.example.com",
-  model: "claude-sonnet-4-5",
+  model: "sonnet", // alias resolves to latest; or a full model id
   webster: "http://localhost:3456",
   setup: "Log in as the test user before each scenario.",
 };
@@ -299,6 +299,7 @@ export default {
 ## Open Questions
 
 - **Auth handling** — examples assume the browser already has session cookies (realistic for scheduled runs on a dev machine). CI auth is out of scope for Phase 1.
+- **Model aliases** — `sonnet`/`opus`/`haiku` resolve at startup to the newest model in that family (newest `created_at` among `claude-{family}-*` ids from `GET /v1/models`, paginated), cached per process and logged. A full model id is used as is. Resolution failure is a hard error; there is no hard-coded fallback.
 - **Model choice** — Sonnet is faster/cheaper; Opus handles ambiguity better. Default to Sonnet, allow override.
 - **Parallelism** — scenarios run sequentially within a suite (may share browser state intentionally). Multiple suites could run in parallel across tabs. Defer to Phase 3.
 - **Notifications** — on scheduled runs, failures should notify somewhere. Out of scope; compose with external tooling.

@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { resolveModel } from "./models.ts";
 import type { WebsterClient } from "./webster.ts";
 import type { WebsterTool, ScenarioResult, Scenario } from "./types.ts";
 
@@ -110,18 +111,6 @@ function buildScenarioMessage(scenario: Scenario, config: Record<string, string>
   return msg;
 }
 
-// ── Model alias resolution (API requires full model names) ──
-
-const MODEL_ALIASES: Record<string, string> = {
-  sonnet: "claude-sonnet-4-5-20250514",
-  opus: "claude-opus-4-20250514",
-  haiku: "claude-haiku-4-20250514",
-};
-
-function resolveModel(model: string): string {
-  return MODEL_ALIASES[model] ?? model;
-}
-
 // ── Execute a single scenario ──
 
 export async function executeScenario(
@@ -134,7 +123,7 @@ export async function executeScenario(
 ): Promise<ScenarioResult> {
   const startTime = Date.now();
   const client = new Anthropic();
-  model = resolveModel(model);
+  model = await resolveModel(model);
 
   const tools: Anthropic.Tool[] = [...toAnthropicTools(websterTools), REPORT_RESULT_TOOL];
   const userMessage = buildScenarioMessage(scenario, config);
